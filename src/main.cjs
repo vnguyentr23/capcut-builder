@@ -72,7 +72,7 @@ app.whenReady().then(async()=>{
     copyrightReviewBlock:async(ids)=>require('./copyright-review.cjs').blockSelected(store,ids),
     blacklistPreview:async(row)=>require('./blacklist.cjs').preview(store,row),
     blacklistList:async()=>({items:require('./blacklist.cjs').list(store)}),
-    blacklistAdd:async(row)=>({items:require('./blacklist.cjs').merge(store,[row])}),
+    blacklistAdd:async(row)=>({items:require('./blacklist.cjs').merge(store,Array.isArray(row)?row:[row])}),
     blacklistRemove:async(id)=>{require('./blacklist.cjs').remove(store,id);return {items:require('./blacklist.cjs').list(store)};},
     blacklistImpact:async()=>require('./blacklist.cjs').impact(store),
     blacklistExport:async()=>{const r=await dialog.showSaveDialog(win,{title:'Xuất danh sách đen',defaultPath:'Danh-sach-den.json'});if(!r.canceled)fs.writeFileSync(r.filePath,JSON.stringify({format:'ccb-blacklist',version:1,items:require('./blacklist.cjs').list(store)},null,2));return !r.canceled;},
